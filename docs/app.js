@@ -164,7 +164,7 @@ function ouvrirCodes(refaire) {
   if (!refaire && c && signature(c.flatMap((x) => x.grilles)) === signature(g)) { montrerCodes(c); vue('recus'); }
   else {
     $('recap-codes').textContent = `${pl(g.length, 'grille')} pour ${euros(g.reduce((s, x) => s + mise(x), 0))}, soit ${pl(l.length, 'code')} à scanner.`;
-    $('nb-clics').textContent = l.length > 1 ? `Un clic par code : ${l.length} en tout, car un code contient 8 grilles au plus.` : 'Les cases sont déjà cochées.';
+    $('nb-clics').textContent = l.length > 1 ? `Il y a ${l.length} codes à valider l’un après l’autre — 8 grilles par code au maximum.` : '';
     const pret = document.documentElement.dataset.pronox === '1';
     $('sur-mobile').hidden = !surMobile; $('attente-codes').hidden = !pret; $('a-installer').hidden = pret || surMobile; $('sans-rien').hidden = pret || !['lotofoot7', 'lotofoot15'].includes(`${T.lien}`); $('t-codes').textContent = pret ? 'Vos codes à scanner' : 'Première utilisation';
     if (pret) window.open(adresseFDJ(), '_blank'); $('raccourci').textContent = surMac ? '⌘ + ⇧ + B' : 'Ctrl + Maj + B'; vue('etapes');
