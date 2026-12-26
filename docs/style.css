@@ -82,6 +82,7 @@ kbd{font:inherit;font-weight:750;background:#fff;border-radius:5px;padding:2px 8
 .etapes li>div{padding-top:4px}.etapes p{margin-top:4px}.etapes button{margin-top:12px}.etapes+p{margin-top:18px}
 .actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
 .consigne{font-size:26px;font-weight:800;line-height:1.2;margin-bottom:12px}#attente-codes p+p{margin-bottom:12px}#a-installer .principal{margin-top:12px;text-decoration:none}
+#sans-rien{margin-top:22px}#sans-rien p{margin:6px 0}#sans-rien .lien{display:inline-block}
 #qr-tel{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:var(--ciel);border-radius:12px;padding:20px;margin-bottom:22px}#qr-image:empty{display:none}#qr-image:empty+p{grid-column:1/-1}
 #qr-image svg{display:block;width:320px;height:320px}
 .planche{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}.planche figure{text-align:center}.planche img{width:100%;image-rendering:pixelated;display:block}.planche figcaption{font-weight:650}
