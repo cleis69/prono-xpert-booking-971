@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRONO XPERT BOOKING 971 · Loto Foot</title>
+<meta name="description" content="Grilles Loto Foot réduites avec garantie N, N-1, N-2 ou N-3, puis codes officiels à scanner au point de vente.">
+<meta name="theme-color" content="#0a2a52">
+<link rel="icon" href="icone.svg"><link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="tete"><div class="cadre">
+  <a class="marque" href="./"><img src="icone.svg" alt="" width="52" height="52"><span>PRONO <b>XPERT</b><small>BOOKING 971</small></span></a>
+  <nav id="tirages" aria-label="Grilles du moment"></nav>
+</div></header>
+<div id="attente" class="attente"><p>Chargement des grilles du jour…</p></div>
+<main id="atelier" hidden>
+  <section class="carte bulletin" aria-labelledby="titre">
+    <h2 class="etape"><span>1</span>Cochez vos pronostics</h2>
+    <div class="sous"><div><h1 id="titre"></h1><p id="cloture"></p></div>
+      <div class="outils"><button class="lien" id="favoris">Cocher les favoris</button><button class="lien" id="effacer">Tout effacer</button></div></div>
+    <p class="note" id="note-pct">Deux signes cochés font un double, trois font un triple. Le pourcentage est la part des joueurs qui ont choisi ce signe.</p>
+    <div id="matchs"></div>
+  </section>
+  <aside aria-label="Garantie"><div class="carte reglages">
+    <h2 class="etape"><span>2</span>Choisissez la garantie</h2>
+    <div class="garanties" id="garantie" role="radiogroup" aria-label="Garantie"></div>
+    <div class="bilan" id="bilan" aria-live="polite"></div>
+    <details id="avance-reglages"><summary>Réglages avancés <span id="nb-conditions"></span></summary>
+      <label class="ligne" for="objectif"><span>Objectif</span>
+        <select id="objectif"><option value="totale">Garantie à 100 %</option><option value="partielle">Garantie partielle</option><option value="budget">Budget maximum</option></select></label>
+      <label class="ligne" id="l-couverture" for="couverture"><span>Cas couverts</span><span class="champ"><input id="couverture" type="number" min="10" max="99" step="1"> %</span></label>
+      <label class="ligne" id="l-budget" for="budget"><span>Ne pas dépasser</span><span class="champ"><input id="budget" type="number" min="1" max="20000"> €</span></label>
+      <div class="ligne" id="l-fixes"><span>Matchs complets par grille<small>Moins de codes à scanner, mise plus élevée</small></span><span class="pas"><button id="fixes-moins" aria-label="Un match complet de moins">−</button><output id="fixes">0</output><button id="fixes-plus" aria-label="Un match complet de plus">+</button></span></div>
+      <div class="cond tete-cond"><b>Conditions</b><span>min</span><span>max</span></div>
+      <div id="champs-conditions"></div>
+      <label class="coche" id="l-strict"><input type="checkbox" id="strict"> Ne jouer que des grilles qui respectent mes conditions</label>
+      <button class="lien" id="sans-conditions">Retirer les conditions</button>
+    </details>
+  </div></aside>
+  <section class="carte grilles" id="section-grilles" hidden>
+    <div class="sous"><h2>Vos grilles</h2>
+      <div class="outils"><button class="lien" id="importer">Importer</button><button class="lien" id="exporter">Exporter</button><button class="lien" id="recalculer" hidden>Revenir au calcul</button></div></div>
+    <p id="gains" class="gains"></p>
+    <div class="defile" id="table" tabindex="0" role="region" aria-label="Détail des grilles"></div>
+  </section>
+</main>
+<p class="jeu">Jeu interdit aux moins de 18 ans. Réduire un jeu diminue la mise et les gains possibles, sans améliorer les chances par euro joué. Joueurs Info Service : 09 74 75 13 13 (appel non surtaxé). Site personnel, sans lien avec FDJ, Parions Sport ou Pronosoft.</p>
+<footer class="quai" id="quai" hidden><div class="cadre">
+  <div class="chiffres"><div><b id="q-mise">0 €</b><span>à payer</span></div><div><b id="q-grilles">0</b><span>grilles</span></div><div><b id="q-codes">0</b><span>codes à scanner</span></div></div>
+  <button class="lien" id="mieux">Chercher moins cher</button>
+  <button class="principal" id="codes" disabled><span class="pastille">3</span><span id="codes-texte">Obtenir mes codes</span></button>
+</div></footer>
+
+<dialog id="d-codes" aria-labelledby="t-codes"><div class="d-tete"><h2 id="t-codes">Vos codes à scanner</h2><button class="fermer" data-ferme aria-label="Fermer">×</button></div>
+  <div id="etapes">
+    <p class="chapeau" id="recap-codes"></p>
+    <p class="alerte" id="sur-mobile" hidden>Cette étape se fait sur un ordinateur. Vous pourrez ensuite envoyer les codes sur votre téléphone.</p>
+    <details id="installation" open><summary>Première fois : installer le bouton</summary>
+      <p>Affichez la barre de favoris avec <kbd id="raccourci"></kbd>, puis faites glisser ce bouton dedans. C’est à faire une seule fois.</p>
+      <a class="favori" id="favori" draggable="true">Remplir mes grilles</a></details>
+    <ol class="etapes">
+      <li><div><h3>Ouvrez Parions Sport</h3><button class="principal" id="ouvrir">Ouvrir Parions Sport</button></div></li>
+      <li><div><h3>Cliquez sur « Remplir mes grilles » dans vos favoris</h3><p>Toutes les cases se cochent seules.</p></div></li>
+      <li><div><h3>Cliquez sur « Valider mes grilles »</h3><p id="nb-clics"></p></div></li>
+    </ol>
+    <p>Les codes officiels reviennent ici, contrôlés un par un.</p>
+  </div>
+  <div id="recus" hidden>
+    <p class="chapeau" id="etat-recus"></p>
+    <div class="actions"><button class="principal" id="telephone">Envoyer sur mon téléphone</button><button class="second" id="pdf">Enregistrer en PDF</button><button class="lien" id="refaire">Refaire les codes</button></div>
+    <div id="qr-tel" hidden><div id="qr-image"></div><p id="qr-texte"></p></div>
+    <div class="planche" id="planche"></div>
+  </div>
+</dialog>
+<dialog id="d-import" aria-labelledby="t-import"><div class="d-tete"><h2 id="t-import">Importer des grilles</h2><button class="fermer" data-ferme aria-label="Fermer">×</button></div>
+  <label for="texte-import">Une grille par ligne, par exemple <code id="ex-import"></code></label><textarea id="texte-import" rows="9" spellcheck="false"></textarea><p id="err-import" class="erreur" role="alert"></p><button class="principal" id="ok-import">Utiliser ces grilles</button></dialog>
+<section id="mobile" hidden></section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
