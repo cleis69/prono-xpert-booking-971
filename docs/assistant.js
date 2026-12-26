@@ -46,7 +46,7 @@ export function assistant(APP) {
       const valider = await jusqua(() => { const b = document.querySelector('.lotofoot-grid__footer-btn'); return b && !b.disabled && b; }, 4000, 'Le site refuse ces grilles (bouton Valider inactif).');
       // Le joueur vérifie et valide lui-même : l'assistant ne fait que cocher.
       valider.scrollIntoView({ block: 'center' }); valider.style.outline = '6px solid #8ee02f'; valider.style.outlineOffset = '4px';
-      dire(lots.length > 1 ? `Code ${i + 1} sur ${lots.length} : à vous` : 'À vous de valider', `Les ${lot.length > 1 ? lot.length + ' grilles sont remplies' : 'cases sont cochées'}. Cliquez sur le bouton bleu « Valider ».`);
+      dire(lots.length > 1 ? `Code ${i + 1} sur ${lots.length} : à vous` : 'À vous de valider', `Les ${lot.length > 1 ? lot.length + ' grilles sont remplies' : 'cases sont cochées'}. Cliquez sur « Valider mes grilles ».`);
       const recu = await jusqua(() => panier().find((p) => uid(p) && !avant.has(uid(p)) && p.imgData), 1800000, 'Aucun code reçu. Relancez le favori pour reprendre.');
       valider.style.outline = '';
       const lu = relire(recu), total = lot.reduce((s, g) => s + valeur(g), 0);
