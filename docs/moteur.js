@@ -362,3 +362,6 @@ export function lireGrilles(texte, n) {
   return { ok, erreurs };
 }
 export const ecrireGrilles = (gr) => gr.map((g) => g.map(texteMasque).join(';')).join('\n');
+// Pour les outils de recherche : ajoute un système trouvé et refait les plans.
+export const ajouterBloc = (cle, m) => BLOCS.push({ ...lireBloc(cle), m, n: m.n });
+export const oublierPlans = () => memo.clear();

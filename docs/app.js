@@ -164,12 +164,15 @@ function ouvrirCodes(refaire) {
   if (!refaire && c && signature(c.flatMap((x) => x.grilles)) === signature(g)) { montrerCodes(c); vue('recus'); }
   else {
     $('recap-codes').textContent = `${pl(g.length, 'grille')} pour ${euros(g.reduce((s, x) => s + mise(x), 0))}, soit ${pl(l.length, 'code')} à scanner.`;
-    $('nb-clics').textContent = l.length > 1 ? `Le bouton du site officiel. Il revient ${l.length} fois, une par code (8 grilles au plus dans chacun).` : 'Le bouton du site officiel.';
-    $('sur-mobile').hidden = !surMobile; $('installation').open = !lire('favori-ok'); $('raccourci').textContent = surMac ? '⌘ + ⇧ + B' : 'Ctrl + Maj + B'; vue('etapes');
+    $('nb-clics').textContent = l.length > 1 ? `Un clic par code : ${l.length} en tout, car un code contient 8 grilles au plus.` : 'Les cases sont déjà cochées.';
+    const pret = document.documentElement.dataset.pronox === '1';
+    $('sur-mobile').hidden = !surMobile; $('attente-codes').hidden = !pret; $('a-installer').hidden = pret || surMobile; $('t-codes').textContent = pret ? 'Vos codes à scanner' : 'Première utilisation';
+    if (pret) window.open(adresseFDJ(), '_blank'); $('raccourci').textContent = surMac ? '⌘ + ⇧ + B' : 'Ctrl + Maj + B'; vue('etapes');
   }
   if (!$('d-codes').open) $('d-codes').showModal();
 }
 function montrerCodes(c) {
+  $('t-codes').textContent = 'Vos codes à scanner';
   $('etat-recus').textContent = `${pl(c.length, 'code')} officiel${c.length > 1 ? 's' : ''} Parions Sport, vérifié${c.length > 1 ? 's' : ''} : ${euros(c.reduce((s, x) => s + x.mise, 0))} à payer au bureau de tabac. Rien n’est joué avant que le buraliste vous remette le reçu.`;
   $('planche').replaceChildren(...c.map((x, i) => el('figure', {}, el('img', { src: x.image, alt: `Code ${i + 1}` }), el('figcaption', { textContent: `${i + 1} sur ${c.length} · ${pl(x.grilles.length, 'grille')} · ${euros(x.mise)}` }))));
 }
@@ -182,7 +185,8 @@ const adresseFDJ = () => {
   const h = lots(grilles()).map((l) => l.map((g) => g.join('')).join(',')).join('-');
   return `${FDJ}/grilles/${sport}/${sport}-${nb}/${T.id}#pronox=${T.id}.${T.n}.${h}`;
 };
-$('ouvrir').onclick = () => window.open(adresseFDJ(), '_blank');
+$('recharger').onclick = () => location.reload();
+$('ouvrir').onclick = $('rouvrir').onclick = () => window.open(adresseFDJ(), '_blank');
 window.addEventListener('message', ({ origin, data }) => {
   if (origin === FDJ && data?.type === 'pronox-codes') recevoir(data);
 });
@@ -191,7 +195,7 @@ function recevoir(data) {
   if (!t || !data.codes.every((c) => /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.image) && c.grilles.every((g) => /^[1-7]+$/.test(g)) && Number.isFinite(c.mise))) return;
   if (t !== T) choisir(t);
   Object.keys(localStorage).filter((k) => k.startsWith('codes-') && !tirages.some((x) => k === 'codes-' + x.lien + x.id)).forEach((k) => localStorage.removeItem(k));
-  garder(cleCodes(), data.codes); garder('favori-ok', true);
+  garder(cleCodes(), data.codes);
   // Les codes reçus sont montrés même si un calcul est en cours.
   E.manuel = data.codes.flatMap((c) => c.grilles.map((g) => [...g].map(Number)));
   if (R?.grilles && signature(R.grilles) === signature(E.manuel)) E.manuel = null;

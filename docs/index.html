@@ -57,15 +57,24 @@
   <div id="etapes">
     <p class="chapeau" id="recap-codes"></p>
     <p class="alerte" id="sur-mobile" hidden>Cette étape se fait sur un ordinateur. Vous pourrez ensuite envoyer les codes sur votre téléphone.</p>
-    <details id="installation" open><summary>Première fois : installer le bouton</summary>
-      <p>Affichez la barre de favoris avec <kbd id="raccourci"></kbd>, puis faites glisser ce bouton dedans. C’est à faire une seule fois.</p>
-      <a class="favori" id="favori" draggable="true">Remplir mes grilles</a></details>
-    <ol class="etapes">
-      <li><div><h3>Ouvrez Parions Sport</h3><button class="principal" id="ouvrir">Ouvrir Parions Sport</button></div></li>
-      <li><div><h3>Cliquez sur « Remplir mes grilles » dans vos favoris</h3><p>Toutes les cases se cochent seules.</p></div></li>
-      <li><div><h3>Cliquez sur « Valider mes grilles »</h3><p id="nb-clics"></p></div></li>
-    </ol>
-    <p>Les codes officiels reviennent ici, contrôlés un par un.</p>
+    <div id="attente-codes" hidden>
+      <p class="consigne">Dans l’onglet Parions Sport, cliquez sur « Valider mes grilles ».</p>
+      <p id="nb-clics"></p>
+      <p>Vos codes s’affichent ensuite ici tout seuls.</p>
+      <button class="second" id="rouvrir">Rouvrir Parions Sport</button>
+    </div>
+    <div id="a-installer">
+      <p>À faire une seule fois, dans Chrome sur l’ordinateur. Ensuite, le bouton « Obtenir mes codes » remplit tout seul le site officiel.</p>
+      <ol class="etapes">
+        <li><div><h3>Téléchargez l’extension</h3><a class="principal" id="telecharger" href="pronoxpert-extension.zip" download>Télécharger</a><p>Double-cliquez sur le fichier reçu : un dossier « extension » apparaît. Gardez-le, Chrome en a besoin.</p></div></li>
+        <li><div><h3>Ouvrez la page des extensions</h3><p>Copiez <kbd>chrome://extensions</kbd> dans la barre d’adresse, puis activez « Mode développeur » en haut à droite.</p></div></li>
+        <li><div><h3>Ajoutez le dossier</h3><p>Cliquez sur « Charger l’extension non empaquetée » et choisissez le dossier « extension ».</p></div></li>
+        <li><div><h3>Revenez ici</h3><button class="second" id="recharger">C’est fait, recharger la page</button></div></li>
+      </ol>
+      <details id="installation"><summary>Continuer sans l’extension</summary>
+        <p>Affichez la barre de favoris avec <kbd id="raccourci"></kbd> et faites-y glisser ce bouton. Ouvrez ensuite Parions Sport, cliquez sur ce favori, puis sur « Valider mes grilles ».</p>
+        <p class="actions"><a class="favori" id="favori" draggable="true">Remplir mes grilles</a><button class="second" id="ouvrir">Ouvrir Parions Sport</button></p></details>
+    </div>
   </div>
   <div id="recus" hidden>
     <p class="chapeau" id="etat-recus"></p>

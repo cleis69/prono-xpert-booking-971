@@ -34,7 +34,7 @@ export function assistant(APP) {
         const lien = await jusqua(() => [...document.querySelectorAll('a')].find((a) => a.getAttribute('href') === chemin), 8000, 'La grille n’est plus proposée sur le site.');
         lien.click();
       }
-      await jusqua(() => location.pathname === chemin && cases().length === n * 3 && !cases().some((c) => c.checked), 10000, 'La page de la grille ne se présente pas comme prévu. Rechargez-la, puis relancez le favori.');
+      await jusqua(() => location.pathname === chemin && cases().length === n * 3 && !cases().some((c) => c.checked), 30000, 'La page de la grille ne se présente pas comme prévu. Rechargez-la, puis relancez le favori.');
       await attendre(250);
       for (let k = 0; k < lot.length; k++) {
         if (k) { const b = plus(); if (!b) throw new Error('Impossible d’ajouter une grille.'); b.click(); await jusqua(() => cases().length === (k + 1) * n * 3, 4000, 'La grille suivante ne s’est pas ouverte.'); }
@@ -45,7 +45,9 @@ export function assistant(APP) {
       const avant = new Set(panier().map(uid));
       const valider = await jusqua(() => { const b = document.querySelector('.lotofoot-grid__footer-btn'); return b && !b.disabled && b; }, 4000, 'Le site refuse ces grilles (bouton Valider inactif).');
       // Le joueur vérifie et valide lui-même : l'assistant ne fait que cocher.
-      valider.scrollIntoView({ block: 'center' }); valider.style.outline = '6px solid #8ee02f'; valider.style.outlineOffset = '4px';
+      valider.scrollIntoView({ block: 'center' });
+      document.addEventListener('click', () => setTimeout(() => { if (valider.isConnected) valider.scrollIntoView({ block: 'center' }); }, 500), { once: true }); // après le bandeau de cookies
+      valider.style.outline = '6px solid #8ee02f'; valider.style.outlineOffset = '4px';
       dire(lots.length > 1 ? `Code ${i + 1} sur ${lots.length} : à vous` : 'À vous de valider', `Les ${lot.length > 1 ? lot.length + ' grilles sont remplies' : 'cases sont cochées'}. Cliquez sur « Valider mes grilles ».`);
       const recu = await jusqua(() => panier().find((p) => uid(p) && !avant.has(uid(p)) && p.imgData), 1800000, 'Aucun code reçu. Relancez le favori pour reprendre.');
       valider.style.outline = '';
@@ -57,8 +59,8 @@ export function assistant(APP) {
     const envoi = { type: 'pronox-codes', id, codes };
     const transmettre = () => { if (window.opener) { window.opener.postMessage(envoi, APP); return true; } return false; };
     const ok = transmettre();
-    dire(codes.length > 1 ? `${codes.length} codes prêts et vérifiés` : 'Code prêt et vérifié', ok ? 'Ils sont dans PRONO XPERT. Vous pouvez fermer cet onglet.' : 'PRONO XPERT n’est plus ouverte. Vos codes restent dans « Mes QR codes » sur cette page.');
-    if (ok) bouton('Fermer cet onglet', () => window.close());
+    dire(codes.length > 1 ? `${codes.length} codes prêts et vérifiés` : 'Code prêt et vérifié', ok ? 'Ils sont dans PRONO XPERT. Cet onglet se ferme.' : 'PRONO XPERT n’est plus ouvert. Vos codes restent dans « Mes QR codes » sur cette page.');
+    if (ok) { bouton('Fermer cet onglet', () => window.close()); setTimeout(() => window.close(), 1500); }
   })().catch((e) => { dire('Arrêt', e.message); bouton('Fermer', () => { boite.remove(); }); }).finally(() => { window.__pronox = false; });
 }
 export const lienAssistant = (origine) => `javascript:${encodeURIComponent(`(${assistant.toString()})(${JSON.stringify(origine)})`)}`;
